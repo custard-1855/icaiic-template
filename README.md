@@ -64,12 +64,12 @@ MacTeX や TeX Live を全部入りで入れてあるなら, 何も足さずに 
 
 ```sh
 tlmgr install latexdiff ulem      # 最初に 1 回
-./latex/diff.sh HEAD~1            # 1 つ前のコミットと比べる. latex/main_diff-<コミット>.pdf
-./latex/diff.sh v1                # タグやブランチでもよい
-./latex/diff.sh ~/old/latex       # git を使っていなければ, 前の版の latex/ の写しか .tex を渡す
+sh latex/diff_tex.sh HEAD~1 latex/main.tex           # 1 つ前のコミットと比べる. latex/main_diff.pdf
+sh latex/diff_tex.sh v1 latex/main.tex               # タグやブランチでもよい
+sh latex/diff_tex.sh ~/old/main.tex latex/main.tex   # git を使っていなければ, 前の版の .tex を渡す
 ```
 
-- 比べる相手は, 今のフォルダにある `main.tex` (保存してあればコミットしていなくてよい).
+- 2 つ目に渡すのが新しい版. 保存してあればコミットしていなくてよい. ほかの原稿の `.tex` にもそのまま使える (使い方はファイルの先頭にある).
 - 削除した文が紙面に入るので, 行やページの割り付けは提出する PDF とずれる. ページ数は `main.pdf` で確かめる.
 - 表の行を増減すると印を付けたままでは組めないことがある. そのときは表の中だけ印を付けずに組み直し, その旨を表示する.
 - 文献リストの中身は比べない. 本文の `\cite` が変われば, その場所に印が付く.
