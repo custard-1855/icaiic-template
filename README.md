@@ -58,23 +58,6 @@ tlmgr install latexmk bibtex cite algorithms amsmath amsfonts graphics graphics-
 MacTeX や TeX Live を全部入りで入れてあるなら, 何も足さずに `./latex/build.sh` が通る.
 自分でパッケージを `\usepackage` して `File '...sty' not found` と出たら, `tlmgr install <名前>` で足す.
 
-### 前の版との差分を PDF にする
-
-指導教員や共著者に「どこを変えたか」を見せるための PDF を作る. 追加した文は青, 削除した文は赤の取り消し線で本文中に出る.
-
-```sh
-tlmgr install latexdiff ulem      # 最初に 1 回
-sh latex/diff_tex.sh HEAD~1 latex/main.tex           # 1 つ前のコミットと比べる. latex/main_diff.pdf
-sh latex/diff_tex.sh v1 latex/main.tex               # タグやブランチでもよい
-sh latex/diff_tex.sh ~/old/main.tex latex/main.tex   # git を使っていなければ, 前の版の .tex を渡す
-```
-
-- 2 つ目に渡すのが新しい版. 保存してあればコミットしていなくてよい. ほかの原稿の `.tex` にもそのまま使える (使い方はファイルの先頭にある).
-- 削除した文が紙面に入るので, 行やページの割り付けは提出する PDF とずれる. ページ数は `main.pdf` で確かめる.
-- 表の行を増減すると印を付けたままでは組めないことがある. そのときは表の中だけ印を付けずに組み直し, その旨を表示する.
-- 文献リストの中身は比べない. 本文の `\cite` が変われば, その場所に印が付く.
-- [latexdiff](https://ctan.org/pkg/latexdiff) (Perl で動く) を手元で動かすので, Overleaf の中では使えない. Overleaf から落とした `.tex` を渡すことはできる.
-
 ## Typst 版と公式の差
 
 - 段の上に置いた図は公式より 5.3pt 下から始まる. 図のあとの本文の位置は同じ.

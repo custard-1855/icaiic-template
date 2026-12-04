@@ -7,6 +7,3 @@ main.pdf
 *.fdb_latexmk
 *.out
 *.synctex.gz
-*_diff.pdf
-*_diff.tex
-*.build.log
